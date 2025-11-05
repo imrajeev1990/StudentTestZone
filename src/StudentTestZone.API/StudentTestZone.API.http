@@ -1,6 +1,43 @@
 @StudentTestZone.API_HostAddress = http://localhost:5130
 
-GET {{StudentTestZone.API_HostAddress}}/weatherforecast/
+### Get all exams
+GET {{StudentTestZone.API_HostAddress}}/api/exams
 Accept: application/json
+
+###
+
+### Get exam details
+GET {{StudentTestZone.API_HostAddress}}/api/exams/1
+Accept: application/json
+
+###
+
+### Get all users
+GET {{StudentTestZone.API_HostAddress}}/api/users
+Accept: application/json
+
+###
+
+### Get all questions
+GET {{StudentTestZone.API_HostAddress}}/api/questions
+Accept: application/json
+
+###
+
+### Submit exam
+POST {{StudentTestZone.API_HostAddress}}/api/exams/submit
+Content-Type: application/json
+
+{
+  "examId": 1,
+  "userId": 3,
+  "answers": [
+    {"questionId": 1, "selectedAnswer": "B"},
+    {"questionId": 2, "selectedAnswer": "B"},
+    {"questionId": 3, "selectedAnswer": "B"},
+    {"questionId": 4, "selectedAnswer": "C"},
+    {"questionId": 5, "selectedAnswer": "A"}
+  ]
+}
 
 ###

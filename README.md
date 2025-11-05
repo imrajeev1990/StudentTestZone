@@ -75,14 +75,14 @@ dotnet run
 ```
 
 The application will start at:
-- HTTP: `http://localhost:5000`
-- HTTPS: `https://localhost:5001`
+- HTTPS: `https://localhost:7252`
+- HTTP: `http://localhost:5130`
 
 ### 4. Access the Application
 
 Open your web browser and navigate to:
-- **Web Interface**: `https://localhost:5001` or `http://localhost:5000`
-- **API Documentation**: `https://localhost:5001/openapi/v1.json` (in development mode)
+- **Web Interface**: `https://localhost:7252` or `http://localhost:5130`
+- **API Documentation**: `https://localhost:7252/openapi/v1.json` (in development mode)
 
 ## API Endpoints
 

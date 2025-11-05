@@ -110,6 +110,9 @@
         }
 
         .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             padding: 15px;
             border: 2px solid #ddd;
             border-radius: 8px;
@@ -118,12 +121,16 @@
             background: white;
         }
 
+        .option input[type="radio"] {
+            cursor: pointer;
+        }
+
         .option:hover {
             border-color: #667eea;
             background: #f0f4ff;
         }
 
-        .option.selected {
+        .option:has(input:checked) {
             border-color: #667eea;
             background: #667eea;
             color: white;
@@ -333,12 +340,10 @@
                         </div>
                         <div class="options">
                             ${['A', 'B', 'C', 'D'].map(option => `
-                                <div class="option" onclick="selectAnswer(${q.id}, '${option}')">
-                                    <input type="radio" name="q${q.id}" id="q${q.id}_${option}" value="${option}">
-                                    <label for="q${q.id}_${option}">
-                                        ${option}. ${q['option' + option]}
-                                    </label>
-                                </div>
+                                <label class="option" for="q${q.id}_${option}">
+                                    <input type="radio" name="q${q.id}" id="q${q.id}_${option}" value="${option}" onchange="selectAnswer(${q.id}, '${option}')">
+                                    <span>${option}. ${q['option' + option]}</span>
+                                </label>
                             `).join('')}
                         </div>
                     </div>
@@ -354,16 +359,6 @@
 
         function selectAnswer(questionId, answer) {
             userAnswers[questionId] = answer;
-            
-            // Update UI
-            const options = document.querySelectorAll(`input[name="q${questionId}"]`);
-            options.forEach(option => {
-                option.parentElement.classList.remove('selected');
-                if (option.value === answer) {
-                    option.checked = true;
-                    option.parentElement.classList.add('selected');
-                }
-            });
         }
 
         async function submitExam() {
